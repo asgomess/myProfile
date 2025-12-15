@@ -1,0 +1,700 @@
+/*! HTML5 Boilerplate v9.0.1 | MIT License | https://html5boilerplate.com/ */
+
+/* main.css 3.0.0 | MIT License | https://github.com/h5bp/main.css#readme */
+/*
+ * What follows is the result of much research on cross-browser styling.
+ * Credit left inline and big thanks to Nicolas Gallagher, Jonathan Neal,
+ * Kroc Camen, and the H5BP dev community and team.
+ */
+
+/* ==========================================================================
+   Base styles: opinionated defaults
+   ========================================================================== */
+
+html {
+  color: #222;
+  font-size: 1em;
+  line-height: 1.4;
+}
+
+#container {
+    min-height: calc(100vh - 80px); /* Full screen height minus navbar */
+    display: flex;
+    flex-direction: column;         /* Keeps items in a vertical stack */
+    align-items: center;             /* Centers horizontally */
+    justify-content: center;        /* Centers vertically */
+    width: 100%;
+}
+
+.mainDiv {
+    background-color: #000;
+    padding: 3rem;                  /* Gives the content space inside the black box */
+    border-radius: 20px;             /* Optional: makes it look smoother */
+    display: flex;                  /* Allows the content inside mainDiv to align */
+    flex-direction: row;
+    justify-content: center;
+    width: fit-content;             /* Ensures it doesn't stretch to the edges */
+    max-width: 90%;                 /* Responsive: keeps it from hitting screen edges */
+}
+
+
+
+hr {
+  display: block;
+  height: 1px;
+  border: 0;
+  border-top: 1px solid #ccc;
+  margin: 1em 0;
+  padding: 0;
+}
+
+/*
+ * Remove the gap between audio, canvas, iframes,
+ * images, videos and the bottom of their containers:
+ * https://github.com/h5bp/html5-boilerplate/issues/440
+ */
+
+audio,
+canvas,
+iframe,
+img,
+svg,
+video {
+  vertical-align: middle;
+}
+
+/*
+ * Remove default fieldset styles.
+ */
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+ * Allow only vertical resizing of textareas.
+ */
+
+textarea {
+  resize: vertical;
+}
+
+/* ==========================================================================
+   Author's custom styles
+   ========================================================================== */
+
+/* ==========================================================================
+   Helper classes
+   ========================================================================== */
+
+/*
+ * Hide visually and from screen readers
+ */
+
+.hidden,
+[hidden] {
+  display: none !important;
+}
+
+/*
+ * Hide only visually, but have it available for screen readers:
+ * https://snook.ca/archives/html_and_css/hiding-content-for-accessibility
+ *
+ * 1. For long content, line feeds are not interpreted as spaces and small width
+ *    causes content to wrap 1 word per line:
+ *    https://medium.com/@jessebeach/beware-smushed-off-screen-accessible-text-5952a4c2cbfe
+ */
+
+.visually-hidden {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+  /* 1 */
+}
+
+/*
+ * Extends the .visually-hidden class to allow the element
+ * to be focusable when navigated to via the keyboard:
+ * https://www.drupal.org/node/897638
+ */
+
+.visually-hidden.focusable:active,
+.visually-hidden.focusable:focus {
+  clip: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  position: static;
+  white-space: inherit;
+  width: auto;
+}
+
+/*
+ * Hide visually and from screen readers, but maintain layout
+ */
+
+.invisible {
+  visibility: hidden;
+}
+
+/*
+ * Clearfix: contain floats
+ *
+ * The use of `table` rather than `block` is only necessary if using
+ * `::before` to contain the top-margins of child elements.
+ */
+
+.clearfix::before,
+.clearfix::after {
+  content: "";
+  display: table;
+}
+
+.clearfix::after {
+  clear: both;
+}
+
+/* ==========================================================================
+   EXAMPLE Media Queries for Responsive Design.
+   These examples override the primary ('mobile first') styles.
+   Modify as content requires.
+   ========================================================================== */
+
+@media only screen and (min-width: 35em) {
+  /* Style adjustments for viewports that meet the condition */
+}
+
+@media print,
+  (-webkit-min-device-pixel-ratio: 1.25),
+  (min-resolution: 1.25dppx),
+  (min-resolution: 120dpi) {
+  /* Style adjustments for high resolution devices */
+}
+
+/* ==========================================================================
+   Print styles.
+   Inlined to avoid the additional HTTP request:
+   https://www.phpied.com/delay-loading-your-print-css/
+   ========================================================================== */
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    background: #fff !important;
+    color: #000 !important;
+    /* Black prints faster */
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  a,
+  a:visited {
+    text-decoration: underline;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+  }
+
+  abbr[title]::after {
+    content: " (" attr(title) ")";
+  }
+
+  /*
+   * Don't show links that are fragment identifiers,
+   * or use the `javascript:` pseudo protocol
+   */
+  a[href^="#"]::after,
+  a[href^="javascript:"]::after {
+    content: "";
+  }
+
+  pre {
+    white-space: pre-wrap !important;
+  }
+
+  pre,
+  blockquote {
+    border: 1px solid #999;
+    page-break-inside: avoid;
+  }
+
+  tr,
+  img {
+    page-break-inside: avoid;
+  }
+
+  p,
+  h2,
+  h3 {
+    orphans: 3;
+    widows: 3;
+  }
+
+  h2,
+  h3 {
+    page-break-after: avoid;
+  }
+}
+  
+/* --------------NAV BAR AND BUTTONS STYLING --------------------*/
+
+.custom-nav {
+    padding: 1rem 2rem;
+    /* 1. Deep Dark to Subtle Green Gradient */
+    background: linear-gradient(90deg, #0a0a0a 0%, #0d1a12 100%);
+    border-bottom: 1px solid var(--glass-border);
+    
+    /* 2. Positioning for the interactive glow line */
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.1s ease;
+}
+
+/* 3. The Interactive Glow Line (Bottom) */
+.custom-nav::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%; /* Starts at 0 */
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary-green), var(--accent-pale));
+    transition: width 0.5s ease;
+    box-shadow: 0 0 10px var(--primary-green);
+}
+
+/* 4. Interaction: Expand line on hover */
+.custom-nav:hover::after {
+    width: 100%;
+}
+
+/* 5. Update Nav Button colors to match */
+.nav-btn {
+    color: #e0e0e0;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    padding: 0.5rem 1rem;
+}
+
+.nav-btn:hover {
+    color: var(--accent-pale);
+    text-shadow: 0 0 8px rgba(152, 251, 152, 0.5);
+}
+
+.nav-btn {
+    font-family: "Inter", sans-serif;
+    padding: 10px 22px;
+    margin: 0 8px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    justify-content: center;
+    
+
+    color: #333;
+    background: whitesmoke;
+    border: 1px solid #ddd;
+
+    justify-content: center;
+
+    text-decoration: none;
+    transition:
+  
+        color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+.nav-btn:hover {
+    background: palegreen;
+    color: #fff;
+    border-color: green;
+    box-shadow: 0 4px 12px rgba(74, 125, 252, 0.25);
+    transform: translateY(-5px);
+     
+}
+
+.nav-btn.active {
+    background: green;
+    color: #fff;
+    border-color: gray;
+}
+
+/* ------------DESIGN OF NAVBAR PHOTO/ICON  ---------------------*/
+#myprofile-href{
+border: 3px solid var(--primary-green);
+border-radius: 20%;
+margin: 0px;
+content: 0px;
+}
+#mypic{
+
+  justify-content: start;
+  max-width: 100%;
+  width: 80px;        /* adjust size as needed */
+  height: 60px;       /* must match width for perfect circle */
+  border-radius: 20%; /* makes it round */
+  object-fit: cover;  /* ensures the image fits nicely inside the circle */
+  padding: 0px;
+  border: 0px;
+  border-color: green;
+
+} 
+
+/* ------------DESIGN OF PROFILE PHOTO ---------------------*/
+.profile-avatar {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    
+}
+
+.containerPhoto {
+    width: 150px;          /* Adjust size here */
+    height: 150px;
+    border-radius: 30%;    /* Makes the container a circle */
+    overflow: hidden;      /* Clips the image to the circle */
+    border: 20px solid green; /* Optional: adds a glow ring */
+    box-shadow: 0 0 15px palegreen;
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;     /* Crucial: prevents image stretching */
+    object-position: center;
+}
+
+
+
+/* --------------MAIN PAGE AND PROFILE STYLING --------------------*/
+/* Center the card in the #container */
+
+
+#container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+    width: 100%;
+}
+
+:root {
+    --primary-green: #2ecc71;       /* Strong Green */
+    --accent-pale: #98fb98;         /* PaleGreen */
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(152, 251, 152, 0.2); /* PaleGreen transparent border */
+}
+
+/* Center the card in the #container */
+#container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+    width: 100%;
+    background-color: #0a0a0a; /* Deep dark background to make green pop */
+}
+
+.profile-presentation-card {
+    /* Responsive Width & Height */
+    width: 80%;           /* Fills most of the screen width */
+    max-width: 1100px;    /* Stops it from becoming too giant on huge monitors */
+    min-height: 450px;    /* Makes it a tall rectangle, not a thin strip */
+    
+    /* Spacing */
+    padding: 5%;          /* Space inside scales with the card size */
+    margin: 20px auto;    /* Centers it on the page */
+
+    /* Glass Style */
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    
+    /* Layout */
+    display: flex;
+    align-items: center;  /* Centers content vertically */
+    cursor: pointer;
+    transition: 0.3s;
+} 
+
+.card-horizontal-layout {
+    display: flex;
+    width: 100%;
+    justify-content: space-between; /* Text left, Photo right */
+    align-items: center;
+    gap: 20px;
+}
+
+
+
+.profile-text-content {
+    text-align: left;
+    flex: 1;
+}
+
+/* Text Styling */
+.profile-tagline {
+    color: var(--primary-green);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.profile-name {
+    color: var(--accent-pale);
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin: 0 0 15px 0;
+    text-shadow: 0 0 10px rgba(152, 251, 152, 0.3);
+}
+
+.profile-desc {
+    color: #e0e0e0;
+    line-height: 1.6;
+    font-size: 1rem;
+    margin-bottom: 25px;
+
+}
+
+/* 1. Reset the image so it stops zooming internally */
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: none; /* No internal movement */
+}
+
+/* 2. Setup the container with a transition for smooth growth */
+/* Make the photo container scale with the card */
+.containerPhoto {
+    width: 250px;         /* You can keep pixels here for the image box */
+    height: 250px;
+    flex-shrink: 0;       /* Prevents photo from squashing */
+    border: 2px solid var(--primary-green);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+/* 3. When the CARD is hovered, make the whole PHOTO CONTAINER grow */
+.profile-presentation-card:hover .containerPhoto {
+    transform: scale(1.10); /* Makes the whole box 10% bigger */
+    border-color: var(--accent-pale);
+    box-shadow: 0 0 25px rgba(152, 251, 152, 0.4); /* Stronger glow when it grows */
+    transition: 0.5s;
+}
+
+/* Action Button/Text */
+.action-text {
+    display: inline-block;
+    color: #0a0a0a;
+    background-color: var(--accent-pale);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    transition: 0.2s;
+}
+
+.profile-presentation-card:hover .action-text {
+    background-color: var(--primary-green);
+    box-shadow: 0 0 15px var(--primary-green);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    .card-horizontal-layout {
+        flex-direction: column-reverse  ;
+        text-align: center;
+        gap: 20px;
+    }
+    .profile-text-content {
+        text-align: center;
+    }
+    .profile-name {
+        font-size: 1.8rem;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* -------------- COVID CASES CARD (Green Palette) --------------------*/
+
+
+/* Container adjustments to match profile card size */
+.covid-card {
+   
+    width: 90%;
+    min-width: 900px;
+    max-width:1100px;
+  height: 80%;
+  min-height: 60vh;
+}
+
+/* Right side decorative element */
+/* 1. Ensure the container on the right can show the emoji */
+.data-visual {
+    background: rgba(46, 204, 113, 0.1); /* Subtle green tint */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid var(--primary-green);
+    /* Make sure it's the same size as your profile photo container */
+    width: 250px; 
+    height: 250px;
+}
+
+/* 2. Style the Emoji specifically */
+.globe-icon {
+    font-size: 10rem; /* Large enough to fill the space */
+    line-height: 1;
+    display: block;
+    filter: drop-shadow(0 0 10px rgba(46, 204, 113, 0.5));
+    /* Ensures the emoji doesn't get cut off */
+    user-select: none;
+    animation: float 3.5s ease-in-out infinite;
+}
+
+
+/* Matching your Stats Grid within the rectangle */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--glass-border);
+    
+}
+
+/*TEXT INSIDE THE CARD*/
+.stat-box label {
+    display:block;
+    font-size: 1.0rem;
+    color: #a1a1aa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+}
+
+.val-highlight {
+    color: var(--accent-pale);
+    font-size: 1.75rem;
+    font-weight: bold;
+
+    
+}
+
+/* Pulse Animation using your Green */
+.pulse-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--primary-green);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--primary-green);
+    animation: pulse 1.5s infinite;
+}
+
+
+/* Update the SARS-CoV-II text color */
+.header-text {
+    font-size: 2.85rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--accent-pale); /* This uses your PaleGreen */
+    text-transform: uppercase;
+}
+
+/* Update the Last Sync text color */
+.card-footer {
+    margin-top: 20px;
+    font-size: 0.75rem;
+    text-align: left; /* Align with your text-content */
+    color: #a1a1aa;
+    border-top: 1px solid var(--glass-border);
+    padding-top: 10px;
+}
+
+.text-footer{
+    margin-top: 20px;
+    font-size: 0.75rem;
+    text-align: left; /* Align with your text-content */
+     color: #a1a1aa;
+
+    padding-top: 10%;
+}
+
+
+/*to animate the pulse of the covid DOT*/
+@keyframes pulse {
+    0% { opacity: 0.4; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.1); }
+    100% { opacity: 0.4; transform: scale(0.9); }
+}
+
+
+/*to animate the pulse of world*/
+@keyframes float {
+    0% { transform: translateY(-0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
